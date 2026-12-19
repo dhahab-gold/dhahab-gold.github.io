@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.gold-api.com; base-uri 'none'; form-action 'none'">
+<title>ذهب | بإدارة أسعد</title>
+<meta name="description" content="ذهب بإدارة أسعد: أسعار الذهب اليوم بالليرة السورية الجديدة، حاسبة قيمة الذهب، ومجوهرات من الخواتم إلى أطقم العرائس.">
+<meta name="theme-color" content="#0a2622">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="ذهب">
+      <svg class="gem" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d98f"/><stop offset="1" stop-color="#b78f35"/></linearGradient></defs><path d="M8 4h24l6 10-18 22L2 14z" fill="url(#g1)"/><path d="M2 14h36M14 4l-4 10 10 22 10-22-4-10M10 14 20 4l10 10" fill="none" stroke="#0a2622" stroke-width="1.2" stroke-linejoin="round" opacity=".55"/></svg>
+      <span class="name">ذهب<small>بإدارة أسعد</small></span>
+    </a>
+    <nav aria-label="القائمة"><a href="#prices">الأسعار</a><a href="#calc">الحاسبة</a><a href="#items">المعروضات</a><a href="#visit">زورونا</a></nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="copy">
+      <p class="eyebrow">ذهب بإدارة أسعد</p>
+      <h1>سعر الذهب اليوم،<br>بالليرة السورية الجديدة</h1>
+      <p class="lead">أسعار الغرام تُحسب من سعر الأونصة العالمي وسعر الدولار في السوق، وتتجدد تلقائياً. كل ما تراه هنا بالليرة الجديدة، بلا حساب بالدولار.</p>
+      <div class="cta"><a class="btn gold" href="#prices">شاهد الأسعار</a><a class="btn ghost" href="#calc">احسب قيمة قطعتك</a></div>
+    </div>
+
+    <aside class="board" id="prices" aria-label="أسعار الذهب">
+      <div class="board-head">
+        <h2>سعر الغرام</h2>
+        <span class="live" id="liveTag"><i></i><b id="liveTxt">جارٍ التحديث</b></span>
+      </div>
+      <ul class="rows">
+        <li><span class="k"><b>عيار 24</b><em>ذهب خالص</em></span><span class="v"><b id="p24">—</b><small>ل.س</small></span></li>
+        <li><span class="k"><b>عيار 21</b><em>الأكثر تداولاً</em></span><span class="v"><b id="p21">—</b><small>ل.س</small></span></li>
+        <li><span class="k"><b>عيار 18</b><em>للمصاغ والتصاميم</em></span><span class="v"><b id="p18">—</b><small>ل.س</small></span></li>
+      </ul>
+      <div class="usd">
+        <div><span>سعر الدولار</span><b id="usd">—</b><small>ل.س</small></div>
+        <div><span>الأونصة العالمية</span><b id="xau">—</b><small>$</small></div>
+      </div>
+      <p class="stamp" id="stamp"></p>
+    </aside>
+  </div>
+</section>
+
+<section class="calc-sec" id="calc">
+  <div class="wrap">
+    <div class="sec-head"><h2>احسب قيمة قطعتك</h2><p>اختر العيار وأدخل الوزن لتعرف القيمة التقريبية بسعر اليوم.</p></div>
+    <form class="calc" id="calc-form" onsubmit="return false">
+      <label>العيار
+        <select id="k"><option value="1">24</option><option value="0.875" selected>21</option><option value="0.75">18</option></select>
+      </label>
+      <label>الوزن بالغرام
+        <input id="w" type="number" inputmode="decimal" min="0" step="0.01" value="5">
+      </label>
+      <label>المصنعية للغرام (اختياري)
+        <input id="m" type="number" inputmode="numeric" min="0" step="10" value="0">
+      </label>
+      <div class="result"><span>القيمة التقريبية</span><b id="out">—</b><small>ل.س</small></div>
+    </form>
+    <p class="fine">الحساب استرشادي. السعر النهائي والمصنعية تُحدَّد داخل المحل عند الفحص والوزن.</p>
+  </div>
+</section>
+
+<section class="items" id="items">
+  <div class="wrap">
+    <div class="sec-head"><h2>ما نقدّمه</h2><p>مصاغ وسبائك وقطع حسب الطلب، تُوزن وتُفحص أمامك.</p></div>
+    <div class="grid">
+      <article><svg viewBox="0 0 48 48"><circle cx="24" cy="30" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M17 12l7-7 7 7-7 9z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><h3>خواتم</h3><p>خواتم يومية وخواتم خطوبة بتصاميم كلاسيكية وحديثة.</p></article>
+      <article><svg viewBox="0 0 48 48"><ellipse cx="24" cy="26" rx="17" ry="11" fill="none" stroke="currentColor" stroke-width="2.4"/><ellipse cx="24" cy="26" rx="12" ry="6.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".6"/></svg><h3>أساور وأطواق</h3><p>أساور مفتولة ومسطحة وأطواق بأوزان مختلفة.</p></article>
+      <article><svg viewBox="0 0 48 48"><path d="M8 8c0 18 7 28 16 28s16-10 16-28" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M24 36l-5 7h10z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><h3>سلاسل وقلادات</h3><p>سلاسل بأطوال وسماكات متعددة وقلادات بأسماء وحروف.</p></article>
+      <article><svg viewBox="0 0 48 48"><path d="M6 36l3-20 9 10 6-14 6 14 9-10 3 20z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 41h32" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><h3>أطقم العرائس</h3><p>أطقم كاملة تُجهَّز مسبقاً، وتفصيل حسب الذوق والميزانية.</p></article>
+      <article><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/><path d="M24 17v14M19.5 21.5h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><h3>الليرات الذهبية</h3><p>ليرات ذهبية للاقتناء والهدايا، تُباع وتُشترى بسعر اليوم.</p></article>
+      <article><svg viewBox="0 0 48 48"><path d="M5 34l6-14h26l6 14z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 27h20" stroke="currentColor" stroke-width="1.6" opacity=".6"/></svg><h3>سبائك</h3><p>سبائك بأوزان صغيرة وكبيرة للادخار، مع شهادة الوزن والعيار.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap trust-grid">
+    <div><b>فحص ووزن أمامك</b><span>ميزان دقيق وفحص العيار بحضور الزبون.</span></div>
+    <div><b>شراء وبيع واستبدال</b><span>بسعر اليوم المعلن في هذه الصفحة.</span></div>
+    <div><b>تصميم وتصليح</b><span>تفصيل قطع خاصة وإصلاح وتلحيم وتكبير.</span></div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap visit-grid">
+    <div>
+      <h2>زورونا في ذهب</h2>
+      <p class="owner">بإدارة أسعد</p>
+      <dl>
+        <div id="rowAddr" hidden><dt>العنوان</dt><dd id="addr"></dd></div>
+        <div id="rowTel" hidden><dt>الهاتف</dt><dd dir="ltr" id="tel"></dd></div>
+        <div id="rowHours" hidden><dt>الدوام</dt><dd id="hours"></dd></div>
+      </dl>
+    </div>
+    <div class="actions"><a class="btn gold" id="wa" href="#" hidden target="_blank" rel="noopener">تواصل عبر واتساب</a></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>ذهب · بإدارة أسعد</span><span class="fine">الأسعار استرشادية وتتغير مع السوق.</span></div></footer>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
