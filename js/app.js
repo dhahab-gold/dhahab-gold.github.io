@@ -19,12 +19,29 @@ function paint(){
   tag.className="live"+(old?" old":"");
   txt.textContent=old?"أسعار قديمة، يتم التحديث":"أسعار محدّثة";
   $("stamp").textContent=R.at?("آخر تحديث لسعر الدولار: "+ago(R.at)):"";
-  calc();
+  calc();cat();
 }
 function calc(){
   if(!R.usd||!R.xau){$("out").textContent="—";return}
   const k=+$("k").value,w=Math.max(0,+$("w").value||0),m=Math.max(0,+$("m").value||0);
   $("out").textContent=fmt(r50(gram(k)*w+m*w));
+}
+let IT=[],FILT="الكل";
+function cat(){
+  const sec=$("catalog");if(!IT.length||!R.usd||!R.xau){sec.hidden=!IT.length;return}
+  sec.hidden=false;$("navCat").hidden=false;
+  const cats=["الكل",...new Set(IT.map(i=>i.cat))],ch=$("chips");ch.innerHTML="";
+  cats.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.className=c===FILT?"on":"";b.onclick=()=>{FILT=c;cat()};ch.appendChild(b)});
+  const box=$("cards");box.innerHTML="";
+  IT.filter(i=>FILT==="الكل"||i.cat===FILT).forEach(i=>{
+    const c=document.createElement("article");c.className="card"+(i.a?"":" sold");
+    const m=document.createElement("div");m.className="ph";
+    if(i.img){const im=document.createElement("img");im.src=i.img+"?v="+(i.v||0);im.alt=i.name;im.loading="lazy";m.appendChild(im)}
+    const n=document.createElement("h3");n.textContent=i.name;
+    const t=document.createElement("p");t.className="meta";t.textContent=i.cat+" · عيار "+i.k+" · "+i.w+" غ";
+    const pr=document.createElement("p");pr.className="pr";
+    pr.textContent=i.a?fmt(r50(gram(i.k/24)*i.w+(i.m||0)*i.w))+" ل.س":"غير متوفرة";
+    c.append(m,n,t,pr);box.appendChild(c)})
 }
 async function getJSON(u,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||8000);
   try{const x=await fetch(u,{signal:c.signal,cache:"no-store"});if(!x.ok)throw 0;return await x.json()}finally{clearTimeout(t)}}
@@ -32,6 +49,7 @@ async function load(){
   try{const j=await getJSON("rates.json?t="+Date.now());
     if(j.usd_syp>0)R.usd=+j.usd_syp;if(j.xau_usd>0)R.xau=+j.xau_usd;R.at=Date.parse(j.updated)||null}catch(e){}
   paint();
+  try{const j=await getJSON("items.json?t="+Date.now());if(Array.isArray(j)){IT=j;cat()}}catch(e){}
   /* سعر الأونصة الحي (إن توفّر) يتفوّق على القيمة المحفوظة */
   try{const g=await getJSON("https://api.gold-api.com/price/XAU");if(g&&g.price>500&&g.price<20000){R.xau=+g.price;paint()}}catch(e){}
 }

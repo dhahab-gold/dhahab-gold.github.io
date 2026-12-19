@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>لوحة المدير | ذهب</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="adm">
+<header class="top"><div class="wrap bar"><a class="brand" href="./"><span class="name">ذهب<small>لوحة المدير</small></span></a><button id="out" class="lnk" hidden>تسجيل الخروج</button></div></header>
+<main class="wrap">
+<section id="login" class="card">
+  <h1>دخول المدير</h1>
+  <p class="fine">الصق رمز الدخول الخاص بالمدير. يُطلب مرة واحدة على هذا الجهاز.</p>
+  <label>رمز الدخول<input id="tok" type="password" autocomplete="off" dir="ltr"></label>
+  <label class="chk"><input id="rem" type="checkbox"> تذكّرني على هذا الجهاز فقط</label>
+  <button id="go" class="btn gold">دخول</button><p id="lerr" class="err" role="alert"></p>
+</section>
+
+<div id="app" hidden>
+  <section class="card">
+    <h2>سعر الدولار</h2>
+    <p class="fine">السعر الحالي: <b id="curUsd">—</b> ل.س · آخر تحديث: <span id="curAt">—</span></p>
+    <div class="row"><label>السعر الجديد (ليرة جديدة)<input id="usd" type="number" inputmode="decimal" min="1" step="0.5"></label><button id="saveUsd" class="btn gold">حفظ السعر</button></div>
+    <p id="uMsg" class="msg" role="status"></p>
+    <p class="fine">سعر الأونصة العالمي يتحدث تلقائياً. سعر الدولار يعتمد على ما تدخله هنا. يظهر على الموقع خلال دقيقة إلى دقيقتين.</p>
+  </section>
+
+  <section class="card">
+    <div class="row between"><h2>المعروضات</h2><button id="add" class="btn ghost-d">+ إضافة قطعة</button></div>
+    <form id="f" hidden onsubmit="return false">
+      <h3 id="fTitle">قطعة جديدة</h3>
+      <div class="fg">
+        <label>الاسم<input id="fn" maxlength="60"></label>
+        <label>النوع<select id="fc"></select></label>
+        <label>العيار<select id="fk"><option value="24">24</option><option value="21" selected>21</option><option value="18">18</option></select></label>
+        <label>الوزن بالغرام<input id="fw" type="number" inputmode="decimal" min="0" step="0.01"></label>
+        <label>المصنعية للغرام (ل.س)<input id="fm" type="number" inputmode="numeric" min="0" step="10" value="0"></label>
+        <label>صورة (اختياري)<input id="fi" type="file" accept="image/*"></label>
+      </div>
+      <label class="chk"><input id="fa" type="checkbox" checked> متوفرة</label>
+      <div class="row"><button id="fs" class="btn gold">حفظ القطعة</button><button id="fc2" class="btn ghost-d" type="button">إلغاء</button></div>
+      <p id="fMsg" class="msg" role="status"></p>
+    </form>
+    <ul id="list" class="list"></ul>
+    <p id="empty" class="fine">لا توجد قطع بعد. اضغط "إضافة قطعة".</p>
+  </section>
+</div>
+</main>
+<script src="js/admin.js"></script>
+</body>
+</html>

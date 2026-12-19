@@ -19,7 +19,7 @@
       <svg class="gem" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d98f"/><stop offset="1" stop-color="#b78f35"/></linearGradient></defs><path d="M8 4h24l6 10-18 22L2 14z" fill="url(#g1)"/><path d="M2 14h36M14 4l-4 10 10 22 10-22-4-10M10 14 20 4l10 10" fill="none" stroke="#0a2622" stroke-width="1.2" stroke-linejoin="round" opacity=".55"/></svg>
       <span class="name">ذهب<small>بإدارة أسعد</small></span>
     </a>
-    <nav aria-label="القائمة"><a href="#prices">الأسعار</a><a href="#calc">الحاسبة</a><a href="#items">المعروضات</a><a href="#visit">زورونا</a></nav>
+    <nav aria-label="القائمة"><a href="#prices">الأسعار</a><a href="#calc">الحاسبة</a><a href="#catalog" id="navCat" hidden>المعروضات</a><a href="#items">ما نقدّمه</a><a href="#visit">زورونا</a></nav>
   </div>
 </header>
 
@@ -68,6 +68,14 @@
       <div class="result"><span>القيمة التقريبية</span><b id="out">—</b><small>ل.س</small></div>
     </form>
     <p class="fine">الحساب استرشادي. السعر النهائي والمصنعية تُحدَّد داخل المحل عند الفحص والوزن.</p>
+  </div>
+</section>
+
+<section class="catalog" id="catalog" hidden>
+  <div class="wrap">
+    <div class="sec-head"><h2>المعروضات</h2><p>الأسعار تُحسب بسعر اليوم وتتغير مع السوق.</p></div>
+    <div class="chips" id="chips"></div>
+    <div class="cards" id="cards"></div>
   </div>
 </section>
 
